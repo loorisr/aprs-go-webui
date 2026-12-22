@@ -61,6 +61,18 @@ pmtiles extract https://build.protomaps.com/YYYYMMDD.pmtiles france.pmtiles \
   --bbox=2.0,48.5,2.6,49.0 --maxzoom=12
 ```
 
+### Example map: northern Alps
+
+The example map `alpes_nord.pmtiles` (about 60 MB) is not stored in git. To rebuild it, replace `YYYYMMDD` with a recent date (only the latest daily builds are kept online):
+
+```bash
+mkdir -p pmtiles_example
+pmtiles extract https://build.protomaps.com/YYYYMMDD.pmtiles pmtiles_example/alpes_nord.pmtiles \
+  --bbox=4.79,44.74,7.12,46.46 --maxzoom=12
+
+./aprs-go-map -callsign N0CALL-10 -pmtiles pmtiles_example/alpes_nord.pmtiles -offline
+```
+
 ## KISS TNC (Direwolf)
 
 Connect to a Direwolf KISS TNC over TCP:
